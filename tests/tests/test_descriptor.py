@@ -425,7 +425,11 @@ class DescriptorTest(TestCase):
     def test_invalid_miniscript(self):
         """Ensure an error is raised when parsing invalid miniscript"""
         invalid_descs = [
+            "wsh(and_v(v:pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798),1())",
+            "wsh(and_v(v:pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798),0())",
             "wsh(ttvtvtvtvtvtvtv:after(230775))",
+            "wsh(:pk(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798))",
+            "wsh(c::pk_k(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798))",
         ]
         for desc in invalid_descs:
             self.assertRaises(MiniscriptError, Descriptor.from_string, desc)

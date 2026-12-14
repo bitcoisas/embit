@@ -256,9 +256,13 @@ class Miniscript(DescriptorBase):
         op = op.decode()
         wrappers = ""
         if ":" in op:
-            wrappers, op = op.split(":")
+            wrappers, op = op.split(":", 1)
+            if not wrappers:
+                raise MiniscriptError("Missing wrapper before ':'")
         # handle boolean literals: 0 or 1
         if op in ("0", "1"):
+            if char == b"(":
+                raise MiniscriptError("'%s' takes no arguments" % op)
             literal = JustOne if op == "1" else JustZero
             miniscript = literal(taproot=taproot)
             return wrapped(miniscript)
